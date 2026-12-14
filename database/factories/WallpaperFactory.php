@@ -27,6 +27,7 @@ class WallpaperFactory extends Factory
             'copyright_link' => null,
             'image_url' => 'https://example.test/wallpaper.jpg',
             'download_url' => null,
+            'thumb_hash' => null,
             'schema_version' => '1.0',
             'raw_payload' => json_encode((object) ['image' => 'synthetic'], JSON_THROW_ON_ERROR),
             'retrieved_at' => CarbonImmutable::now('UTC'),

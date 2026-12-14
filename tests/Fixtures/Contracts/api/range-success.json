@@ -9,7 +9,8 @@
       "copyright": "Example © Photographer",
       "copyrightLink": "https://www.bing.com/search?q=example",
       "imageUrl": "https://www.bing.com/th?id=example_1920x1080.jpg",
-      "downloadUrl": "https://www.bing.com/th?id=example_UHD.jpg"
+      "downloadUrl": "https://www.bing.com/th?id=example_UHD.jpg",
+      "thumbHash": "1QcSHQRnh493V4dIh4eXh1h4kJUI"
     },
     {
       "id": "01K3Z8R7000000000000000000",
@@ -20,7 +21,8 @@
       "copyright": null,
       "copyrightLink": null,
       "imageUrl": "https://www.bing.com/th?id=second_1920x1080.jpg",
-      "downloadUrl": null
+      "downloadUrl": null,
+      "thumbHash": null
     }
   ],
   "meta": {

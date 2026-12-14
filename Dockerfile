@@ -4,12 +4,13 @@ FROM php:8.4-apache-bookworm AS runtime
 RUN php -r 'if (PHP_VERSION_ID < 80427) { fwrite(STDERR, "PHP 8.4.27 or newer is required." . PHP_EOL); exit(1); }'
 
 RUN apt-get update \
-    && apt-get install -y --no-install-recommends libpq-dev \
-    && docker-php-ext-install -j"$(nproc)" pdo_pgsql \
+    && apt-get install -y --no-install-recommends libpq-dev libjpeg62-turbo-dev libpng-dev \
+    && docker-php-ext-configure gd --with-jpeg \
+    && docker-php-ext-install -j"$(nproc)" pdo_pgsql gd \
     && pecl install redis-6.2.0 \
     && docker-php-ext-enable redis \
-    && apt-mark manual libpq5 \
-    && apt-get purge -y --auto-remove libpq-dev \
+    && apt-mark manual libpq5 libjpeg62-turbo libpng16-16 \
+    && apt-get purge -y --auto-remove libpq-dev libjpeg62-turbo-dev libpng-dev \
     && a2enmod rewrite \
     && sed -i 's/Listen 80/Listen 8080/' /etc/apache2/ports.conf \
     && mkdir -p /var/run/apache2 /var/lock/apache2 \

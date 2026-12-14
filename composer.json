@@ -12,7 +12,8 @@
     "require": {
         "php": "~8.4.27 || ^8.5.12",
         "haoyuqi/download-bing-wallpaper": "^3.0",
-        "laravel/framework": "^13.17"
+        "laravel/framework": "^13.17",
+        "srwiez/thumbhash": "^1.6"
     },
     "require-dev": {
         "larastan/larastan": "^3.13",

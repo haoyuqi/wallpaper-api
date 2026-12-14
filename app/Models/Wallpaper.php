@@ -13,7 +13,10 @@ use Illuminate\Database\Eloquent\Concerns\HasUlids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
-/** @property CarbonImmutable $source_date */
+/**
+ * @property CarbonImmutable $source_date
+ * @property ?string $thumb_hash
+ */
 #[UseFactory(WallpaperFactory::class)]
 class Wallpaper extends Model
 {
@@ -29,6 +32,7 @@ class Wallpaper extends Model
         'copyright_link',
         'image_url',
         'download_url',
+        'thumb_hash',
         'schema_version',
         'raw_payload',
         'retrieved_at',

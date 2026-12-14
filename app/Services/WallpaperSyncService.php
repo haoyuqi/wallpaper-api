@@ -16,7 +16,10 @@ use Throwable;
 
 final class WallpaperSyncService
 {
-    public function __construct(private readonly BingWallpaperGateway $gateway) {}
+    public function __construct(
+        private readonly BingWallpaperGateway $gateway,
+        private readonly ThumbHashGenerator $thumbHashGenerator,
+    ) {}
 
     public function sync(string $date): SyncRun
     {
@@ -35,10 +38,23 @@ final class WallpaperSyncService
             'started_at' => $startedAt,
         ];
 
+        $thumbHash = $result->status === 'found'
+            ? $this->thumbHashGenerator->generate($result->data['imageUrl'])
+            : null;
+
         try {
-            return DB::transaction(function () use ($result, $attributes): SyncRun {
+            return DB::transaction(function () use ($result, $attributes, $thumbHash): SyncRun {
                 if ($result->status === 'found') {
                     $data = $result->data;
+                    $updateColumns = [
+                        'title', 'copyright_text', 'copyright_link', 'image_url', 'download_url',
+                        'schema_version', 'raw_payload', 'retrieved_at', 'updated_at',
+                    ];
+
+                    if ($thumbHash !== null) {
+                        $updateColumns[] = 'thumb_hash';
+                    }
+
                     Wallpaper::query()->upsert([
                         'source' => BingWallpaperGateway::SOURCE,
                         'market' => BingWallpaperGateway::MARKET,
@@ -49,13 +65,11 @@ final class WallpaperSyncService
                         'copyright_link' => $data['copyrightLink'],
                         'image_url' => $data['imageUrl'],
                         'download_url' => $data['downloadUrl'],
+                        'thumb_hash' => $thumbHash,
                         'schema_version' => $result->schemaVersion,
                         'raw_payload' => json_encode($result->rawPayload, JSON_THROW_ON_ERROR),
                         'retrieved_at' => $result->retrievedAt->format('Y-m-d H:i:s'),
-                    ], ['source', 'market', 'source_date', 'source_item_id'], [
-                        'title', 'copyright_text', 'copyright_link', 'image_url', 'download_url',
-                        'schema_version', 'raw_payload', 'retrieved_at', 'updated_at',
-                    ]);
+                    ], ['source', 'market', 'source_date', 'source_item_id'], $updateColumns);
                 }
 
                 [$errorCode, $errorMessage] = $this->errorDetails($result);

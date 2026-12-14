@@ -12,6 +12,7 @@ use Haoyuqi\DownloadBingWallpaper\Data\MetadataResult;
 use Illuminate\Foundation\Console\ClosureCommand;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
 use InvalidArgumentException;
@@ -59,10 +60,23 @@ final class SyncWallpapersTest extends TestCase
 
     public function test_repeated_sync_updates_metadata_without_changing_identity(): void
     {
+        $image = imagecreatetruecolor(16, 9);
+        imagefilledrectangle($image, 0, 0, 16, 9, (int) imagecolorallocate($image, 80, 130, 180));
+        ob_start();
+        imagejpeg($image, null, 80);
+        $jpeg = (string) ob_get_clean();
+
+        Http::fake([
+            'https://www.bing.com/th*' => Http::sequence()
+                ->push($jpeg, 200, ['Content-Type' => 'image/jpeg'])
+                ->push('', 500),
+        ]);
+
         $document = $this->document();
         $this->registerDocument($document);
         self::assertSame(0, $this->sync()[0]);
         $original = Wallpaper::query()->sole();
+        self::assertNotNull($original->thumb_hash);
 
         $document->data->title = 'Updated title';
         $document->retrievedAt = '2026-09-01T01:02:03Z';
@@ -75,6 +89,7 @@ final class SyncWallpapersTest extends TestCase
         self::assertSame($original->id, $updated->id);
         self::assertEquals($original->created_at, $updated->created_at);
         self::assertSame('Updated title', $updated->title);
+        self::assertSame($original->thumb_hash, $updated->thumb_hash);
         self::assertSame('1.1', $updated->schema_version);
         self::assertSame('2026-09-01T01:02:03.000000Z', $updated->retrieved_at->toISOString());
         self::assertSame(2, SyncRun::query()->count());
