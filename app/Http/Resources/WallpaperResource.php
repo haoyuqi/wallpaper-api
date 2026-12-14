@@ -23,6 +23,7 @@ final class WallpaperResource extends JsonResource
             'copyrightLink' => $this->copyright_link,
             'imageUrl' => $this->image_url,
             'downloadUrl' => $this->download_url,
+            'thumbHash' => $this->thumb_hash,
         ];
     }
 }

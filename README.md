@@ -12,7 +12,7 @@
   English | <a href="README.zh-CN.md">简体中文</a>
 </p>
 
-A Laravel 13 API that collects Bing wallpaper metadata and serves it by date. It stores normalized metadata plus the original source JSON; synchronization never downloads images.
+A Laravel 13 API that collects Bing wallpaper metadata and serves it by date. It stores normalized metadata, the original source JSON, and an optional compact ThumbHash placeholder (`thumbHash`); synchronization never stores full wallpaper images.
 
 ## Features
 
@@ -24,7 +24,7 @@ A Laravel 13 API that collects Bing wallpaper metadata and serves it by date. It
 
 ## Requirements
 
-- PHP 8.4.x (8.4.27 or later), or PHP 8.5.12 or later within PHP 8.x
+- PHP 8.4.x (8.4.27 or later), or PHP 8.5.12 or later within PHP 8.x, with `gd` (JPEG support) for ThumbHash generation
 - Composer 2
 - PDO SQLite for the default local setup, or PDO PostgreSQL for PostgreSQL
 - PostgreSQL 18 is tested in CI; SQLite is also supported
@@ -78,6 +78,12 @@ The command invokes the installed [download-bing-wallpaper](https://github.com/h
 | `2` | Missing or invalid date. |
 
 Output names the outcome and the audit record ID, without raw documents or exception details.
+
+To generate ThumbHash placeholders for existing records that predate this field:
+
+```bash
+php artisan wallpapers:backfill-thumbhash --limit=100
+```
 
 ## Query metadata
 

@@ -171,6 +171,7 @@ final class WallpaperQueryTest extends TestCase
             'source_date' => $record['sourceDate'], 'title' => $record['title'],
             'copyright_text' => $record['copyright'], 'copyright_link' => $record['copyrightLink'],
             'image_url' => $record['imageUrl'], 'download_url' => $record['downloadUrl'],
+            'thumb_hash' => $record['thumbHash'],
             'raw_payload' => '{"internal":"must stay private"}',
         ]);
     }

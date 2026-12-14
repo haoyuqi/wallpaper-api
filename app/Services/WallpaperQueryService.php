@@ -38,7 +38,7 @@ final class WallpaperQueryService
     {
         return Wallpaper::query()->select([
             'id', 'source', 'market', 'source_date', 'title', 'copyright_text',
-            'copyright_link', 'image_url', 'download_url',
+            'copyright_link', 'image_url', 'download_url', 'thumb_hash',
         ])->orderByDesc('source_date')->orderByDesc('id');
     }
 
