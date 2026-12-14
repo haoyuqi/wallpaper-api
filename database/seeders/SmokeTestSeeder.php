@@ -22,6 +22,7 @@ final class SmokeTestSeeder extends Seeder
             'copyright_link' => 'https://www.bing.com/search?q=example',
             'image_url' => 'https://www.bing.com/th?id=example_1920x1080.jpg',
             'download_url' => 'https://www.bing.com/th?id=example_UHD.jpg',
+            'thumb_hash' => '1QcSHQRnh493V4dIh4eXh1h4kJUI',
             'schema_version' => '1.0',
             'raw_payload' => '{"private":"smoke-test-raw-payload"}',
             'retrieved_at' => '2026-08-31T12:00:00Z',
