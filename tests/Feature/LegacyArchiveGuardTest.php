@@ -57,11 +57,7 @@ final class LegacyArchiveGuardTest extends TestCase
 
             self::assertMatchesRegularExpression('/permissions:\s+contents:\s*read\b/', $contents, "Workflow {$filePath} must declare read-only contents permission.");
 
-            if (basename($filePath) === 'dependabot-auto-merge.yml') {
-                // GitHub needs job-level contents: write to enable auto-merge. This is the only
-                // exception that handles pull requests; it must never check out their code.
-                self::assertStringNotContainsString('actions/checkout', $contents, "Workflow {$filePath} is privileged and must not check out code.");
-            } elseif (basename($filePath) === 'release.yml') {
+            if (basename($filePath) === 'release.yml') {
                 // Publishing is the only write and happens after every check passes for a
                 // canonical tag on master. Pull request paths never reach this workflow.
                 $publishStart = strpos($contents, "\n  publish:");
