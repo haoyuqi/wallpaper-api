@@ -126,7 +126,7 @@ To defer a specific advisory, add a root `osv-scanner.toml` with one `[[IgnoredV
 
 The default local suite uses PostgreSQL and makes no Bing requests; SQLite is a quick alternative but skips PostgreSQL-specific assertions. Copy `.env.example` to `.env` and set `TEST_DB_USERNAME` and `TEST_DB_PASSWORD` there; `phpunit.xml` supplies the non-secret testing defaults and no `.env.testing` file is needed. The test base rejects any PostgreSQL database name other than `wallpaper_api_test`.
 
-CI requires exactly 100% PHPUnit line coverage for `app/`, with no excluded files and no rounding. The coverage badge above updates after each successful default-branch run.
+CI requires exactly 100% PHPUnit line coverage for `app/`, with no excluded files and no rounding. The scheduled full-suite workflow is named `Daily full test` and reuses the same CI checks; push, pull request and manual runs retain the `CI` workflow name. The coverage badge above updates after each successful default-branch run.
 
 ## Deployment
 
