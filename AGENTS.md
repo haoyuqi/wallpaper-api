@@ -25,6 +25,6 @@ Run the commands in README's *Testing and quality gates*. The suite uses the `te
 
 ## Delivery
 
-- Branch from `master` as `<type>/<issue-number>-<kebab-case-description>`, or `<type>/<kebab-case-description>` when there is no issue. Supported types: `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `chore`.
+- Branch from `master` as `<type>/<kebab-case-description>`. Supported types: `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `chore`.
 - Commit messages and pull request titles use `<type>(<scope>): <imperative summary>` in English, lowercase, without a trailing period, within 72 characters.
 - Keep commits focused, describe the affected behavior, and record the checks in the body.
